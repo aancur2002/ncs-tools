@@ -112,7 +112,7 @@ const en = {
       speed: 'Wheel speed',
       fast: 'Fast',
       slow: 'Slow',
-      requestPointer: 'Using relative mode. Please click desktop to get mouse pointer.',
+      requestPointer: 'Relative mode: click on the remote screen to control its mouse. Press Esc to get your own mouse pointer back.',
       jiggler: {
         title: 'Mouse Jiggler',
         enable: 'Enable',
