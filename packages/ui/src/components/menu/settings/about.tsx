@@ -44,10 +44,10 @@ export const About = () => {
 
       <div className="pb-5 text-neutral-400">{t('settings.about.version')}</div>
       <div className="flex items-center space-x-5 pt-1 select-none">
-        <img src={icon} className="pointer-events-none h-[64px] w-[64px]" alt="NCS Tools" />
+        <img src={icon} className="pointer-events-none h-[64px] w-[64px]" alt="USB NCS Tools" />
 
         <div className="flex flex-col space-y-1">
-          <span className="text-settings-active-foreground text-sm font-bold">NCS Tools</span>
+          <span className="text-settings-active-foreground text-sm font-bold">USB NCS Tools</span>
           <span className="text-settings-foreground text-sm">{version}</span>
         </div>
       </div>
@@ -67,7 +67,7 @@ export const About = () => {
         ))}
       </div>
       <div className="pt-3 text-xs text-neutral-500">
-        Based on the open-source NanoKVM-USB project, licensed under GPL-3.0.
+        Open-source software licensed under GPL-3.0, provided without warranty. Source code is available from the Source link above.
       </div>
     </>
   )

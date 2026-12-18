@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { getVideoScale, setVideoScale } from '../index'
 
-const VIDEO_SCALE_KEY = 'nanokvm-usb-video-scale'
+const VIDEO_SCALE_KEY = 'ncs-tools-video-scale'
 
 function createLocalStorage(): Storage {
   const data = new Map<string, string>()

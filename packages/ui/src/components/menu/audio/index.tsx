@@ -65,7 +65,7 @@ export const Audio = () => {
       <Modal open={isModalOpen} title={t('audio.tip')} footer={null} onCancel={closeModal}>
         <div className="py-5 whitespace-pre-line">{t('audio.permission')}</div>
         <a
-          href="https://wiki.sipeed.com/hardware/en/kvm/NanoKVM_USB/quick_start.html#Authorization"
+          href="https://support.google.com/chrome/answer/2693767"
           target="_blank"
         >
           {t('audio.viewDoc')}

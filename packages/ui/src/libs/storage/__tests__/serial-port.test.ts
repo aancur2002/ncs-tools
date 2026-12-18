@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest'
 
 import { clearSerialPort, getSerialPort, setSerialPort } from '../index'
 
-const SERIAL_PORT_KEY = 'nanokvm-serial-port'
+const SERIAL_PORT_KEY = 'ncs-tools-serial-port'
 
 function createLocalStorage(): Storage {
   const data = new Map<string, string>()

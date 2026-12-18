@@ -1,8 +1,8 @@
 <p align="center"><img src="branding/ncs-logo-full-256.png" alt="Next Core System" width="200"></p>
 
-# NCS Tools — Web KVM Controller
+# USB NCS Tools
 
-Browser-based KVM controller for **NCS Tools** hardware by [NextCore](https://nextcore.com.np/ncs-tools).
+Browser-based remote control for **USB NCS Tools** hardware by [NextCore](https://nextcore.com.np/ncs-tools).
 Control a computer's keyboard and mouse and see its screen from Chrome or Edge, with nothing to install.
 
 ## Hardware

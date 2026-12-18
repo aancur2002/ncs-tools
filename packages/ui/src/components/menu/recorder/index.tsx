@@ -57,7 +57,7 @@ export const Recorder = () => {
         suggestedName: `recording-${new Date().toISOString().slice(0, 19).replace(/:/g, '-')}.webm`,
         types: [
           {
-            description: 'NCS Tools Recorder',
+            description: 'USB NCS Tools Recorder',
             accept: { 'video/webm': ['.webm'] }
           }
         ]

@@ -94,7 +94,7 @@ const ru = {
         cancel: 'Отмена'
       },
       about: {
-        title: 'О системе NCS Tools',
+        title: 'О системе USB NCS Tools',
         version: 'Версия',
         community: 'Сообщество'
       },
