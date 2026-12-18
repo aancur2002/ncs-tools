@@ -1,14 +1,10 @@
 import { useEffect, useState } from 'react'
-import { GithubOutlined } from '@ant-design/icons'
 import { Divider } from 'antd'
 import { GlobeIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
 import icon from '@/assets/ncs-tools.png'
 import { getPlatform } from '@/services'
-
-// Public source of this build (required by GPL-3.0). Set to your GitHub repository.
-const NCS_SOURCE_URL = 'https://github.com/aancur2002/NanoKVM-USB'
 
 export const About = () => {
   const { t } = useTranslation()
@@ -21,11 +17,6 @@ export const About = () => {
       name: 'Website',
       icon: <GlobeIcon size={24} />,
       url: 'https://nextcore.com.np/ncs-tools'
-    },
-    {
-      name: 'Source',
-      icon: <GithubOutlined style={{ fontSize: '20px' }} width={24} height={24} />,
-      url: NCS_SOURCE_URL
     }
   ]
 
@@ -65,9 +56,6 @@ export const About = () => {
             <span className="text-xs">{community.name}</span>
           </div>
         ))}
-      </div>
-      <div className="pt-3 text-xs text-neutral-500">
-        Open-source software licensed under GPL-3.0, provided without warranty. Source code is available from the Source link above.
       </div>
     </>
   )
