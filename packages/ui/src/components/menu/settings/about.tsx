@@ -4,7 +4,7 @@ import { Divider } from 'antd'
 import { GlobeIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
-import icon from '@/assets/ncs-tools.svg'
+import icon from '@/assets/ncs-tools.png'
 import { getPlatform } from '@/services'
 
 // Public source of this build (required by GPL-3.0). Set to your GitHub repository.
