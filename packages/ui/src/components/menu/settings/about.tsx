@@ -8,7 +8,7 @@ import icon from '@/assets/ncs-tools.png'
 import { getPlatform } from '@/services'
 
 // Public source of this build (required by GPL-3.0). Set to your GitHub repository.
-const NCS_SOURCE_URL = 'https://github.com/YOUR-GITHUB-USERNAME/NCS-Tools'
+const NCS_SOURCE_URL = 'https://github.com/aancur2002/NanoKVM-USB'
 
 export const About = () => {
   const { t } = useTranslation()
