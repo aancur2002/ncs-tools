@@ -94,7 +94,7 @@ const ru = {
         cancel: 'Отмена'
       },
       about: {
-        title: 'О системе NanoKVM-USB',
+        title: 'О системе NCS Tools',
         version: 'Версия',
         community: 'Сообщество'
       },

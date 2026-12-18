@@ -54,7 +54,12 @@ function getSerialApi(): SerialApi | undefined {
 // it so the chooser does not list every serial device on the system. The
 // filter is only a chooser hint; already-granted ports are opened via
 // grantedPorts() and still work if they no longer match.
-const NANOKVM_SERIAL_FILTER: SerialPortFilter = { usbVendorId: 0x1a86, usbProductId: 0x7523 }
+// NCS Tools: list the common USB-TTL bridges used with the RP2040 board.
+const NCS_SERIAL_FILTERS: SerialPortFilter[] = [
+  { usbVendorId: 0x1a86, usbProductId: 0x7523 }, // WCH CH340
+  { usbVendorId: 0x0403, usbProductId: 0x6001 }, // FTDI FT232R
+  { usbVendorId: 0x10c4, usbProductId: 0xea60 } // Silicon Labs CP210x
+]
 
 function formatUsbId(value?: number): string {
   return value == null ? '????' : value.toString(16).padStart(4, '0')
@@ -120,7 +125,7 @@ export class WebSerialTransport implements SerialTransport {
     // allowAny 用于用户明确选择"显示全部串口"时绕过 CH340 过滤
     const options = allowAny
       ? undefined
-      : { filters: filters && filters.length > 0 ? filters : [NANOKVM_SERIAL_FILTER] }
+      : { filters: filters && filters.length > 0 ? filters : NCS_SERIAL_FILTERS }
     this.requestedPort = await serial.requestPort(options)
   }
 

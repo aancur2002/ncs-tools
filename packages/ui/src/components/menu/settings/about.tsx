@@ -1,11 +1,14 @@
 import { useEffect, useState } from 'react'
-import { GithubOutlined, XOutlined } from '@ant-design/icons'
+import { GithubOutlined } from '@ant-design/icons'
 import { Divider } from 'antd'
-import { BookOpenIcon, MessageSquareIcon } from 'lucide-react'
+import { GlobeIcon } from 'lucide-react'
 import { useTranslation } from 'react-i18next'
 
-import icon from '@/assets/icon.png'
+import icon from '@/assets/ncs-tools.svg'
 import { getPlatform } from '@/services'
+
+// Public source of this build (required by GPL-3.0). Set to your GitHub repository.
+const NCS_SOURCE_URL = 'https://github.com/YOUR-GITHUB-USERNAME/NCS-Tools'
 
 export const About = () => {
   const { t } = useTranslation()
@@ -15,24 +18,14 @@ export const About = () => {
 
   const communities = [
     {
-      name: 'Document',
-      icon: <BookOpenIcon size={24} />,
-      url: 'https://wiki.sipeed.com/nanokvmusb'
+      name: 'Website',
+      icon: <GlobeIcon size={24} />,
+      url: 'https://nextcore.com.np/ncs-tools'
     },
     {
-      name: 'GitHub',
+      name: 'Source',
       icon: <GithubOutlined style={{ fontSize: '20px' }} width={24} height={24} />,
-      url: 'https://github.com/sipeed/NanoKVM-USB'
-    },
-    {
-      name: 'X',
-      icon: <XOutlined style={{ fontSize: '20px' }} width={24} height={24} />,
-      url: 'https://twitter.com/SipeedIO'
-    },
-    {
-      name: 'Discussion',
-      icon: <MessageSquareIcon size={24} />,
-      url: 'https://maixhub.com/discussion/nanokvm'
+      url: NCS_SOURCE_URL
     }
   ]
 
@@ -51,10 +44,10 @@ export const About = () => {
 
       <div className="pb-5 text-neutral-400">{t('settings.about.version')}</div>
       <div className="flex items-center space-x-5 pt-1 select-none">
-        <img src={icon} className="pointer-events-none h-[64px] w-[64px]" alt="NanoKVM-USB" />
+        <img src={icon} className="pointer-events-none h-[64px] w-[64px]" alt="NCS Tools" />
 
         <div className="flex flex-col space-y-1">
-          <span className="text-settings-active-foreground text-sm font-bold">NanoKVM-USB</span>
+          <span className="text-settings-active-foreground text-sm font-bold">NCS Tools</span>
           <span className="text-settings-foreground text-sm">{version}</span>
         </div>
       </div>
@@ -72,6 +65,9 @@ export const About = () => {
             <span className="text-xs">{community.name}</span>
           </div>
         ))}
+      </div>
+      <div className="pt-3 text-xs text-neutral-500">
+        Based on the open-source NanoKVM-USB project, licensed under GPL-3.0.
       </div>
     </>
   )
