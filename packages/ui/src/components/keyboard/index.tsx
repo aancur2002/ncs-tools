@@ -25,6 +25,9 @@ export const Keyboard = () => {
   const pressedKeys = useRef(new Set<string>())
   const altGrState = useRef<AltGrState | null>(null)
   const isComposing = useRef(false)
+  // NCS hotkey: Ctrl+Alt+Backspace on this computer sends Ctrl+Alt+Delete to the remote
+  // (the real Ctrl+Alt+Del is taken by the local operating system).
+  const backspaceAsDelete = useRef(false)
 
   // Track whether keyboard should be active (use ref to avoid closure issues)
   const shouldCaptureRef = useRef(true)
@@ -74,7 +77,11 @@ export const Keyboard = () => {
       event.preventDefault()
       event.stopPropagation()
 
-      const code = normalizeKeyCode(event, os)
+      let code = normalizeKeyCode(event, os)
+      if (code === 'Backspace' && event.ctrlKey && event.altKey) {
+        code = 'Delete'
+        backspaceAsDelete.current = true
+      }
       if (!code || pressedKeys.current.has(code)) {
         return
       }
@@ -113,7 +120,11 @@ export const Keyboard = () => {
       event.preventDefault()
       event.stopPropagation()
 
-      const code = normalizeKeyCode(event, os)
+      let code = normalizeKeyCode(event, os)
+      if (code === 'Backspace' && backspaceAsDelete.current) {
+        code = 'Delete' // release the key that was actually sent
+        backspaceAsDelete.current = false
+      }
 
       // Handle AltGr state for Windows
       if (altGrState.current?.active) {
@@ -175,6 +186,7 @@ export const Keyboard = () => {
     // Release all keys
     async function releaseKeys(): Promise<void> {
       resetComposition()
+      backspaceAsDelete.current = false
 
       try {
         for (const code of pressedKeys.current) {
