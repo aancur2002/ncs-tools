@@ -9,6 +9,8 @@ const appDir = fileURLToPath(new URL('.', import.meta.url))
 const rootPackage = JSON.parse(readFileSync(resolve(appDir, '../../package.json'), 'utf-8'))
 
 export default defineConfig({
+  // Relative asset paths so the built site works in any folder (e.g. nextcore.com.np/ncs-tools/).
+  base: './',
   plugins: [react(), tailwindcss()],
   define: {
     __APP_VERSION__: JSON.stringify(rootPackage.version)
