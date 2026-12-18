@@ -1,3 +1,5 @@
+<p align="center"><img src="branding/ncs-logo-full-256.png" alt="Next Core System" width="200"></p>
+
 # NCS Tools — Web KVM Controller
 
 Browser-based KVM controller for **NCS Tools** hardware by [NextCore](https://nextcore.com.np/ncs-tools).
